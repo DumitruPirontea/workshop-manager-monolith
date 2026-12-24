@@ -1,0 +1,23 @@
+meta {
+  name: Mechanic cannot create customers
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/customers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+}

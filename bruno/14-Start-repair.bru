@@ -1,0 +1,23 @@
+meta {
+  name: Start repair
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/api/work-orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"status":"IN_PROGRESS"}
+}
+
+assert {
+  res.status: eq 200
+}

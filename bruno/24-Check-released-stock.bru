@@ -1,0 +1,21 @@
+meta {
+  name: Check released stock
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{baseUrl}}/api/parts/{{partId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.stockQuantity: eq 2
+  res.body.reservedQuantity: eq 0
+}

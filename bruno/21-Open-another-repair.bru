@@ -1,0 +1,27 @@
+meta {
+  name: Open another repair
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/api/work-orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"vehicleId":{{vehicleId}},"description":"Second repair","laborCost":10}
+}
+
+script:post-response {
+  bru.setVar("orderId", res.getBody().id);
+}
+
+assert {
+  res.status: eq 201
+}

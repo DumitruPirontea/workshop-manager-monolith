@@ -1,0 +1,23 @@
+meta {
+  name: Reserve one filter
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/api/work-orders/{{orderId}}/parts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"partId":{{partId}},"quantity":1}
+}
+
+assert {
+  res.status: eq 200
+}

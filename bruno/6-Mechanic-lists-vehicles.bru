@@ -1,0 +1,25 @@
+meta {
+  name: Mechanic lists vehicles
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/vehicles?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 10
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.page.size: eq 10
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Cancel repair
+  type: http
+  seq: 23
+}
+
+patch {
+  url: {{baseUrl}}/api/work-orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"status":"CANCELLED"}
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Check reservation
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/parts/{{partId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.reservedQuantity: eq 2
+  res.body.availableQuantity: eq 1
+}

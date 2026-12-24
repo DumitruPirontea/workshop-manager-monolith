@@ -1,0 +1,24 @@
+meta {
+  name: Complete repair
+  type: http
+  seq: 15
+}
+
+patch {
+  url: {{baseUrl}}/api/work-orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"status":"COMPLETED"}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq COMPLETED
+}

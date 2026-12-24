@@ -1,0 +1,31 @@
+meta {
+  name: Create part
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/parts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"name":"Oil filter","reference":"{{reference}}","unitPrice":12.5,"stockQuantity":3,"minimumStock":1}
+}
+
+script:pre-request {
+  bru.setVar("reference", "FILTER-" + Date.now());
+}
+
+script:post-response {
+  bru.setVar("partId", res.getBody().id);
+}
+
+assert {
+  res.status: eq 201
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Restock filters
+  type: http
+  seq: 20
+}
+
+patch {
+  url: {{baseUrl}}/api/parts/{{partId}}/stock
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"quantity":1}
+}
+
+assert {
+  res.status: eq 200
+  res.body.stockQuantity: eq 2
+}

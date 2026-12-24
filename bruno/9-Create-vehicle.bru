@@ -1,0 +1,31 @@
+meta {
+  name: Create vehicle
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/vehicles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"customerId":{{customerId}},"licensePlate":"{{plate}}","brand":"Seat","model":"Leon","year":2021,"mileage":49000,"fuelType":"PETROL"}
+}
+
+script:pre-request {
+  bru.setVar("plate", "WM" + Date.now());
+}
+
+script:post-response {
+  bru.setVar("vehicleId", res.getBody().id);
+}
+
+assert {
+  res.status: eq 201
+}

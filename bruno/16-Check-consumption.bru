@@ -1,0 +1,21 @@
+meta {
+  name: Check consumption
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/api/parts/{{partId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.stockQuantity: eq 1
+  res.body.reservedQuantity: eq 0
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Create customer
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/customers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"firstName":"Sam","lastName":"Rivera","email":"sam@example.org"}
+}
+
+script:post-response {
+  bru.setVar("customerId", res.getBody().id);
+}
+
+assert {
+  res.status: eq 201
+}

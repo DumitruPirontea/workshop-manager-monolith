@@ -1,0 +1,20 @@
+meta {
+  name: Get work order
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/api/work-orders/{{orderId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.totalCost: eq 55
+}

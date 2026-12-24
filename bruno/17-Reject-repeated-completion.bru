@@ -1,0 +1,23 @@
+meta {
+  name: Reject repeated completion
+  type: http
+  seq: 17
+}
+
+patch {
+  url: {{baseUrl}}/api/work-orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {"status":"COMPLETED"}
+}
+
+assert {
+  res.status: eq 409
+}
