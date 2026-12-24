@@ -34,6 +34,10 @@ public class Customer extends TimestampedEntity {
     private String phone;
 
     public Customer(String firstName, String lastName, String email, String phone) {
+        update(firstName, lastName, email, phone);
+    }
+
+    void update(String firstName, String lastName, String email, String phone) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;

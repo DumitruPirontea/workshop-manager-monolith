@@ -52,6 +52,11 @@ public class Vehicle extends TimestampedEntity {
 
     public Vehicle(Customer customer, String licensePlate, String brand, String model,
                    int year, int mileage, FuelType fuelType) {
+        update(customer, licensePlate, brand, model, year, mileage, fuelType);
+    }
+
+    void update(Customer customer, String licensePlate, String brand, String model,
+                int year, int mileage, FuelType fuelType) {
         this.customer = customer;
         this.licensePlate = licensePlate;
         this.brand = brand;
