@@ -53,4 +53,20 @@ public class WorkOrder extends TimestampedEntity {
         this.vehicle = vehicle;
         this.description = description;
     }
+
+    void edit(String description, BigDecimal laborCost) {
+        this.description = description;
+        this.laborCost = laborCost;
+    }
+
+    void recalculate(BigDecimal partsCost) {
+        totalCost = laborCost.add(partsCost);
+    }
+
+    void changeStatus(WorkOrderStatus next) {
+        status = next;
+        if (next == WorkOrderStatus.COMPLETED) {
+            completedAt = Instant.now();
+        }
+    }
 }

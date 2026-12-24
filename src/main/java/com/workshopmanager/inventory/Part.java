@@ -52,4 +52,26 @@ public class Part extends TimestampedEntity {
         this.stockQuantity = stockQuantity;
         this.minimumStock = minimumStock;
     }
+
+    void edit(String name, String reference, String description, BigDecimal price, int minimumStock) {
+        this.name = name;
+        this.reference = reference;
+        this.description = description;
+        this.unitPrice = price;
+        this.minimumStock = minimumStock;
+    }
+
+    void restock(int quantity) {
+        stockQuantity = Math.addExact(stockQuantity, quantity);
+    }
+
+    void settleReservation(int quantity, boolean consume) {
+        if (quantity <= 0 || quantity > reservedQuantity) {
+            throw new IllegalStateException("Reservation mismatch");
+        }
+        reservedQuantity -= quantity;
+        if (consume) {
+            stockQuantity -= quantity;
+        }
+    }
 }
