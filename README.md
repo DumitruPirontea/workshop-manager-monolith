@@ -83,7 +83,7 @@ Lists use zero-based pages, for example `/api/customers?search=Alex&page=0&size=
 With JDK 25 and Docker running, start only PostgreSQL and launch the API in PowerShell.
 
 ```powershell
-docker compose stop api
+docker compose stop backend-monolith
 docker compose up -d --wait postgres
 .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"
 ```
@@ -98,4 +98,4 @@ Run the suite with Docker available. Testcontainers creates independent PostgreS
 
 On Linux or macOS use `./mvnw`. [GitHub Actions](.github/workflows/verify.yml) runs verification and checks Compose configuration on pushes and pull requests.
 
-Use `docker compose down` to stop the stack and preserve data. The demo uses an ephemeral JWT key. Tokens expire after 30 minutes or on API restart. Clients log out by discarding their token. There is no refresh or revocation service. The Angular client and distributed backend belong to separate projects.
+Both repositories share the `workshop-manager` Compose project and its PostgreSQL volume. If you also run the [Angular frontend](https://github.com/DumitruPirontea/workshop-manager-frontend), run `docker compose down` from its folder to stop all three services and keep the data. Otherwise run it here. The demo uses an ephemeral JWT key. Tokens expire after 30 minutes or on API restart. Clients log out by discarding their token. There is no refresh or revocation service. The Angular client and distributed backend belong to separate projects.
