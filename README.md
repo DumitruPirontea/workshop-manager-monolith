@@ -99,3 +99,7 @@ Run the suite with Docker available. Testcontainers creates independent PostgreS
 On Linux or macOS use `./mvnw`. [GitHub Actions](.github/workflows/verify.yml) runs verification and checks Compose configuration on pushes and pull requests.
 
 Both repositories share the `workshop-manager` Compose project and its PostgreSQL volume. If you also run the [Angular frontend](https://github.com/DumitruPirontea/workshop-manager-frontend), run `docker compose down` from its folder to stop all three services and keep the data. Otherwise run it here. The demo uses an ephemeral JWT key. Tokens expire after 30 minutes or on API restart. Clients log out by discarding their token. There is no refresh or revocation service. The Angular client and distributed backend belong to separate projects.
+
+## External identity
+
+The [distributed demo](https://github.com/DumitruPirontea/workshop-manager-microservices) runs a separate instance with the `keycloak` profile. That profile disables local demo users, password login and local token issuance. Compose supplies the external issuer, signing key endpoint, audience and role claim. The standalone demo still uses the local issuer.
